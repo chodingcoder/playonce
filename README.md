@@ -6,43 +6,38 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/chodingcoder/playonce/actions/workflows/ci.yml"><img src="https://github.com/chodingcoder/playonce/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://www.npmjs.com/package/playonce"><img src="https://img.shields.io/npm/v/playonce?color=f0b429" alt="npm"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A522-339933" alt="node >= 22">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT">
   <img src="https://img.shields.io/badge/MCP-ready-7c3aed" alt="MCP ready">
 </p>
 
-<p align="center"><a href="README.ko.md">한국어</a></p>
+<p align="center">
+  <a href="README.ko.md">한국어</a> ·
+  <a href="#the-loop-in-three-moves">The loop</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-your-agent-sees">What your agent sees</a> ·
+  <a href="#commands">Commands</a> ·
+  <a href="#connect-your-agent">MCP</a> ·
+  <a href="#limits">Limits</a>
+</p>
 
 ![You play and press F8 when the bug happens. Your AI agent replays the same run and gets pictures and numbers of the frames before the flag.](docs/hero.png)
 
-```bash
-npx playonce record http://localhost:5173     # you play, press F8 at the bug, F9 to finish
-```
-```text
-> replay tape 1 with playonce and fix the bug     ← you, to Claude Code / Codex / Cursor
-```
+A bug in a game is a moment in time. Text cannot carry that moment: *"sometimes, when I jump on the spring in level 2, I fall through the floor"* is a guess about when and why. playonce carries the moment itself, so your agent can stand in it as often as it needs.
 
-## Why
+## The loop in three moves
 
-AI coding agents write games well, but **they cannot play them**. So every bug turns into a description:
-
-> "Sometimes, when I jump on the spring in level 2, I fall through the floor. Not always."
-
-The agent reads the code, guesses, changes something and says *"Fixed!"*. You play again. It is not fixed. Timing bugs, physics bugs and "only after 3 minutes" bugs are the worst, because the agent never sees the moment it goes wrong, and you cannot show it.
-
-**playonce lets you show it.** You play once, normally. playonce records your input *and* everything that makes a game run differently each time: the clock, the random numbers, how long files take to load. Your agent replays that run headless, **identically, every time**, and looks at the exact frames where it went wrong: pictures, the game's numbers, the keys you were holding, the errors. After the fix, the recording stays behind as a test, so the bug never comes back quietly.
-
-- 🎮 **No changes to your game.** Works with Three.js, Phaser, Pixi, Babylon, plain canvas or DOM. One optional line makes reports sharper.
-- 🎯 **Identical replays.** The same frame shows the same screen and the same numbers on every replay, and playonce checks that it does.
-- 🚩 **F8 marks the moment.** The agent gets the frames *before* your flag, where the cause is.
-- 🧪 **Recordings become tests.** `playonce check` adds "at frame 600 the player must be above the floor"; `playonce test` runs every tape, locally or in CI.
-- 🤖 **For agents.** Short text reports, contact-sheet pictures, an MCP server, and `playonce init` to teach Claude Code / Codex / Cursor how to use it.
-- 🔒 **Local.** Nothing leaves your machine. No account, no telemetry, no cloud.
+| | What happens | What you type |
+|---|---|---|
+| **1. You play** | Your game opens in a window with a small recording bar. Play normally. Press **F8** the instant the bug happens, **F9** when you are done, then one line about what went wrong. | `npx playonce record http://localhost:5173` |
+| **2. The agent replays** | The same run, headless, identical every time: the frames *before* your flag, a picture of each, the game's numbers, the keys you were holding, any errors. | *"replay tape 1 with playonce and fix the bug"* |
+| **3. The fix stays fixed** | The tape becomes a test that fails while the bug is there and passes after the fix, then runs with your other tests and in CI. | `npx playonce check 1 --frame 500-639 --expect "state.y <= 600"` |
 
 ## Quick start
 
-**Requirements:** Node.js 22+ and Chrome, Edge, Brave or Chromium.
+**Requirements:** Node.js 22+ and Chrome, Edge, Brave or Chromium. Nothing to install first; `npx` fetches it.
 
 **1. Record.** Start your game's dev server as usual, then:
 
@@ -61,16 +56,20 @@ npx playonce init     # once per project: AGENTS.md / CLAUDE.md notes, a Claude 
 
 Then just ask: *"replay tape 1 with playonce and fix the bug"*.
 
-**3. Lock the fix in.** Your agent (or you) adds a check, fixes the code, and runs the tests:
+**3. Lock the fix in.**
 
 ```bash
 npx playonce check 1 --frame 500-639 --expect "state.y <= 600" --why "the floor must stop the fall"
 npx playonce test
 ```
 
+> Until this package is published to npm, the same command straight from this repository is `npx github:chodingcoder/playonce record …`.
+
 ### Try it on the example
 
-The repository includes [Sky Hopper](examples/sky-hopper), a tiny platformer with a bug on purpose, and a tape of it:
+The repository includes [Sky Hopper](examples/sky-hopper), a tiny platformer that has one bug on purpose, and a tape of that bug:
+
+**[Play the buggy game in your browser →](https://chodingcoder.github.io/playonce/examples/sky-hopper/)** (on level 2, jump onto the spring and keep going right)
 
 ```bash
 cd examples/sky-hopper
@@ -104,7 +103,11 @@ Inputs near flag 1: 609: ArrowRight up
 Errors during the replay: none
 ```
 
-…plus a contact sheet of those frames. From here the agent digs deeper on its own: *how far does the player fall in one frame, compared with how thick the floor is?*
+…plus a contact sheet of those frames:
+
+![Six frames of the replay, ending with the flagged one: the player falls through the floor while vy keeps growing](docs/contact-sheet.jpg)
+
+From here the agent digs deeper on its own: *how far does the player fall in one frame, compared with how thick the floor is?*
 
 ```bash
 npx playonce replay 1 --at 550-570 --eval "Math.round(state.vy / 60)" --eval "state.y + 40"
@@ -125,6 +128,41 @@ Replay: differs from the recording from frame 570 (9.5s) — game numbers.
   vy: 2200 → 0
   onGround: false → true
 ```
+
+## On screen while you play
+
+Nothing is added to your game's files. A bar floats at the top of the window, and the note is one line you can write in a second.
+
+| Recording | Writing the one line |
+|---|---|
+| ![The recording bar: recording time, flag count, Finish, and the F8/F9 reminder](docs/recording.png) | ![The note dialog: "What went wrong? (one line)" with the text "jumped on the spring and fell through the floor"](docs/note.png) |
+
+## Why
+
+AI coding agents write games well, but **they cannot play them**. So every bug turns into a description:
+
+> "Sometimes, when I jump on the spring in level 2, I fall through the floor. Not always."
+
+The agent reads the code, guesses, changes something and says *"Fixed!"*. You play again. It is not fixed. Timing bugs, physics bugs and "only after 3 minutes" bugs are the worst, because the agent never sees the moment it goes wrong, and you cannot show it.
+
+**playonce lets you show it.** You play once, normally. playonce records your input *and* everything that makes a game run differently each time: the clock, the random numbers, how long files take to load. Your agent replays that run headless, **identically, every time**, and looks at the exact frames where it went wrong: pictures, the game's numbers, the keys you were holding, the errors. After the fix, the recording stays behind as a test, so the bug never comes back quietly.
+
+- 🎮 **No changes to your game.** Works with Three.js, Phaser, Pixi, Babylon, plain canvas or DOM. One optional line makes reports sharper.
+- 🎯 **Identical replays.** The same frame shows the same screen and the same numbers on every replay, and playonce checks that it does.
+- 🚩 **F8 marks the moment.** The agent gets the frames *before* your flag, where the cause is.
+- 🧪 **Recordings become tests.** `playonce check` adds "at frame 600 the player must be above the floor"; `playonce test` runs every tape, locally or in CI.
+- 🤖 **For agents.** Short text reports, contact-sheet pictures, an MCP server, and `playonce init` to teach Claude Code / Codex / Cursor how to use it.
+- 🔒 **Local.** Nothing leaves your machine. No account, no telemetry, no cloud.
+
+### playonce and the alternatives
+
+| | What your agent gets | Can it be re-run after a code change? | Can it fail a build? |
+|---|---|---|---|
+| **playonce** | Frames before the bug with pictures, the game's numbers, the inputs, the errors | Yes, identically, every time | Yes, `playonce test` |
+| A screen recording | A video of the bug | No: one fixed take | No |
+| A written description | A sentence about a moment | No | No |
+| A scripted browser test (Playwright, Puppeteer) | Assertions you wrote by hand | Only if you got the waits right; games flake | Yes |
+| An engine's own replay feature | A trace inside that engine | Sometimes | Sometimes |
 
 ## Commands
 
@@ -193,12 +231,14 @@ A game runs differently every time because of time, randomness and loading. play
 
 1. **A virtual clock.** `performance.now()`, `Date`, `setTimeout`/`setInterval`, `requestAnimationFrame` and event timestamps run on a clock that moves exactly 1/60 s per frame. While you record, that clock follows the real one; during a replay it runs as fast as the game can render.
 2. **Seeded randomness.** `Math.random()`, `crypto.getRandomValues()` and `crypto.randomUUID()` come from a seed stored in the tape.
-3. **Loading doesn't count.** While files, images, fonts, sounds or WebAssembly are loading, the clock stands still, so a slow disk or network can't change what happens.
+3. **Loading does not count.** While files, images, fonts, sounds or WebAssembly are loading, the clock stands still, so a slow disk or network cannot change what happens.
 4. **Real input, replayed as real input.** Keyboard, mouse, wheel and pointer lock (mouse look) are recorded with the frame they arrived at and sent back as genuine browser input after that same frame.
 5. **No surprises from the window.** Focus, visibility and fullscreen are virtual, so alt-tabbing during a recording does not pause the game in the tape.
 6. **Proof.** Every half second (and at the end), playonce stores a checkpoint: a tiny thumbnail of the game canvas, a hash of the page text, and your watched numbers. Each replay is compared with it. If a replay drifts, you see the first frame and what differed. It never quietly pretends.
 
 It was tested on the example and on four real hobby games: a Three.js 3D action game, a 3D canvas toy, a 2D canvas action game and a DOM game. Each was recorded and replayed identically, and recording in a window then replaying headless matched exactly. A replay usually runs 2–3× faster than real time.
+
+The test suite is 28 tests (23 unit, 5 end-to-end) on Linux, Windows and macOS, on Node 22 and 24. The last CI step fails on purpose: the example tape must still fail while the bug is in `game.js`.
 
 ## Limits
 
@@ -248,6 +288,10 @@ Pictures from replays go to `.playonce/out/`, which `playonce` git-ignores for y
 **Why not a screen recording?** A video shows what happened once. A tape can be *re-run* against your changed code, which is how the agent proves the fix and how the bug stays fixed.
 
 **Why not ordinary end-to-end tests?** Scripted browser tests flake on games, because time and randomness differ every run. And someone has to write the script. With playonce you just play.
+
+**Does it send anything anywhere?** No. No account, no telemetry, no cloud. The tape is a file on your disk.
+
+**What happens when my game changes a lot?** Old tapes are compared by screen, page text and your watched numbers. If a level is reworked, record that scene again; a tape is cheap to make.
 
 ## Contributing
 
