@@ -237,7 +237,7 @@ A game runs differently every time because of time, randomness and loading. play
 
 It was tested on the example and on four real hobby games: a Three.js 3D action game, a 3D canvas toy, a 2D canvas action game and a DOM game. Each was recorded and replayed identically, and recording in a window then replaying headless matched exactly. A replay usually runs 2–3× faster than real time.
 
-The test suite is 28 tests (23 unit, 5 end-to-end) on Linux, Windows and macOS, on Node 22 and 24. The last CI step fails on purpose: the example tape must still fail while the bug is in `game.js`.
+The test suite is 28 tests (23 unit, 5 end-to-end) on Linux (Node 22 and 24) and Windows (Node 24). The last CI step fails on purpose: the example tape must still fail while the bug is in `game.js`. A macOS run is available from the Actions tab (**CI (macOS)** → *Run workflow*).
 
 ## Limits
 
