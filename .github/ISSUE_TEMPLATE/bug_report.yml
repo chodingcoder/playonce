@@ -1,0 +1,31 @@
+name: Bug report
+description: A tape did not replay the same way, a command failed, or the report was wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did playonce do, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command and its full output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: game
+    attributes:
+      label: The game
+      description: Engine (three.js, Phaser, plain canvas...) and, if you can, a link or the smallest game that shows it. Attaching the tape (.playonce/tapes/*.json) helps a lot.
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: playonce 0.1.0, Node 24, Windows 11, Chrome 143
+    validations:
+      required: true

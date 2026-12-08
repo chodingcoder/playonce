@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>busy game (playonce test fixture)</title>
+<style>html,body{margin:0;background:#123;color:#fff;font:14px sans-serif;overflow:hidden}canvas{display:block}#hud{position:fixed;left:8px;top:8px}</style>
+</head>
+<body>
+<div id="hud">score <span id="score">0</span> · <span id="clock"></span></div>
+<canvas id="c"></canvas>
+<script>
+// Uses on purpose everything a game uses that changes from run to run:
+// Math.random, crypto, Date.now, performance.now, setTimeout chains, setInterval, rAF, fetch, Image, keyboard, mouse.
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+const seedBytes = new Uint32Array(2);
+crypto.getRandomValues(seedBytes);
+const state = { x: 200, y: 200, vx: 0, score: 0, sparks: 0, ticks: 0, timers: 0, clicks: 0, loaded: 0, wobble: 0, salt: seedBytes[0] % 1000, id: crypto.randomUUID().slice(0, 8), started: Date.now() % 100000 };
+const keys = new Set();
+const balls = [];
+let last = performance.now();
+addEventListener('keydown', (e) => keys.add(e.code));
+addEventListener('keyup', (e) => keys.delete(e.code));
+canvas.addEventListener('mousedown', (e) => {
+  state.clicks++;
+  balls.push({ x: e.clientX, y: e.clientY, vx: Math.random() * 400 - 200, vy: -Math.random() * 300 });
+});
+setInterval(() => {
+  state.sparks += Math.floor(Math.random() * 3);
+  balls.push({ x: Math.random() * canvas.width, y: 0, vx: 0, vy: 50 + Math.random() * 100 });
+}, 250);
+(function chain() {
+  state.timers++;
+  setTimeout(chain, Math.random() < 0.5 ? 0 : 7);
+})();
+fetch('data.json').then((r) => r.json()).then((d) => {
+  state.loaded = d.bonus;
+  setTimeout(() => (state.score += d.bonus), 333);
+});
+const img = new Image();
+img.onload = () => (state.loaded += img.width);
+img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="7" height="7"/>');
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  state.ticks++;
+  state.vx = (keys.has('ArrowRight') ? 300 : 0) - (keys.has('ArrowLeft') ? 300 : 0);
+  state.x += state.vx * dt;
+  state.wobble = Math.round(Math.sin(performance.now() / 300) * 1000);
+  for (const b of balls) {
+    b.vy += 600 * dt;
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    if (Math.abs(b.x - state.x) < 30 && Math.abs(b.y - state.y) < 30 && !b.hit) {
+      b.hit = true;
+      state.score++;
+    }
+  }
+  while (balls.length > 60) balls.shift();
+  ctx.fillStyle = '#123';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#fc0';
+  ctx.fillRect(state.x - 20, state.y - 20, 40, 40);
+  ctx.fillStyle = '#6cf';
+  for (const b of balls) ctx.fillRect(b.x - 4, b.y - 4, 8, 8);
+  document.getElementById('score').textContent = state.score;
+  document.getElementById('clock').textContent = new Date().toISOString().slice(11, 19);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.playonce?.watch(() => ({ ...state, x: Math.round(state.x), balls: balls.length }));
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+{
+ "playonce": 1,
+ "id": "001",
+ "title": "jumped on the spring and fell through the floor",
+ "note": "jumped on the spring and fell through the floor",
+ "createdAt": "2026-12-08T12:10:36.317Z",
+ "target": {
+  "dir": ".",
+  "path": "/"
+ },
+ "env": {
+  "viewport": {
+   "width": 1280,
+   "height": 720
+  },
+  "locale": "ko-KR",
+  "timezone": "Asia/Seoul",
+  "colorScheme": "light",
+  "browser": "chrome 158.0.8127.108",
+  "playonce": "0.1.0"
+ },
+ "seed": 1647842856,
+ "epoch": 1796731822000,
+ "fps": 60,
+ "frames": 639,
+ "flags": [
+  {
+   "frame": 578,
+   "note": ""
+  }
+ ],
+ "inputs": [
+  [4, "mm", 100, 60, 0, 0],
+  [8, "mm", 200, 120, 0, 0],
+  [12, "mm", 300, 180, 0, 0],
+  [16, "mm", 400, 240, 0, 0],
+  [20, "mm", 500, 300, 0, 0],
+  [22, "mm", 640, 360, 0, 0],
+  [22, "md", 640, 360, 0, 1, 0, 1],
+  [22, "mu", 640, 360, 0, 0, 0, 1],
+  [47, "kd", "ArrowRight", "ArrowRight", 39, 0, 0, 0],
+  [101, "kd", " ", "Space", 32, 0, 0, 0],
+  [102, "ku", " ", "Space", 32, 0, 0],
+  [609, "ku", "ArrowRight", "ArrowRight", 39, 0, 0]
+ ],
+ "checkpointEvery": 30,
+ "checkpoints": [
+  [
+   30,
+   "tbmysrKysrKysrKysrKyssbOuLjUzbi70L+4uLi4uLi+vr6+vr6+vsi+vsvZxb7OxMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHRzs7W1tbW1tbW1tbW1tbW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "48a3e4de",
+   "{\"level\":1,\"x\":60,\"y\":515,\"vy\":200,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   60,
+   "t7eysrKysrKysrKysrKyssrKuLjUxri90L24uLi4uLi+vr6+vr6+vsi+vsvZvr7SxMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHR1sjW1tbW1tbW1tbW1tbW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "50a6300d",
+   "{\"level\":1,\"x\":125,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   90,
+   "ubWysrKysrKysrKysrKyss7GuL/Uxri/0Lu4uLi4uLi+vr6+vr6+vsi+vtLZvr7YxMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHR1tbWydbW1tbW1tbW1tbW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "4ee0aceb",
+   "{\"level\":1,\"x\":275,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   120,
+   "u7OysrKysrKysrKysrKyss/CuL/Uv7jCzrm4uLi4uLG+vr6+vr6+v8a+vtLSvr/axMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzMLR0dHRzczO0dHR1tbW1tbW1tbW1tbW1tbW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "4ed3e0f8",
+   "{\"level\":1,\"x\":425,\"y\":403,\"vy\":-145,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   150,
+   "vbKysrKysrKysrKysrKystG/uMbUv7jGzbi4uLi4sbO+vr6+vr6+wcW+vtnSvsHexMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHR1tbW1tbW1snW1tbW1tbW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "58cd73b0",
+   "{\"level\":1,\"x\":575,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   180,
+   "vLKysrKysrKysrKysrKystG9uMbUuLjJybi4uLi4sbi+vr6+vr6+w8O+vtnLvsPdxMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHR1tbW1tbW1tbWyNbW1tbW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "58da3fa3",
+   "{\"level\":1,\"x\":725,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   210,
+   "vbKysrKysrKysrKysrKystG7uM3UuLjNxri4uLi3uLi+vr6+vr6+xcG+xdnLvsTexMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHR1tbW1tbW1tbW1tbJ1tbW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "3cf01875",
+   "{\"level\":1,\"x\":875,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   240,
+   "u7KysrKysrKysrKysrKyss+5uM3NuLnOwri4uLi2uLi+vr6+vr6+xr++xdnFvsnaxMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHR1tbW1tbW1tbW1tbWztDW1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "34edcd46",
+   "{\"level\":1,\"x\":1025,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   270,
+   "ubKysrKysrKysrKysrKyss64uNTNuLvQv7i4uLG4uLi+vr6+vr6+yL6+y9nFvs7YxMTExMTExMTExMTExMTExMrKysrKyr2wtsrKysrKysrR0dHMzNDR0dHRzczO0dHR1tbW1tbW1tbW1tbW1tbJ1r+/v7+/v7+/v7+/v7+/v7/j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "a0d8ccba",
+   "{\"level\":1,\"x\":1175,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   300,
+   "t7KysrKysrKysrKysrKyssq4uNTGuL3Qvbi4tLG4uLi+vr6+vr6+yL6+y8amrdLSxMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1s/O1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "2c201a02",
+   "{\"level\":2,\"x\":140,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   330,
+   "tbKysrKysrKysrKysrKyssa4v9TGuL/Qu7i4sri4uLi+vr6+vr6+yL6+0samrdjOxMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbWxdbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "fc7437a4",
+   "{\"level\":2,\"x\":290,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   360,
+   "s7KysrKysrKysrKysrKyssK4v9S/uMLOubitubi4uLi+vr6+vr6/xr6+0sGmr9rJxMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbH1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "ec6d62af",
+   "{\"level\":2,\"x\":440,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   390,
+   "srKysrKysrKysrKysrKysr+4xtS/uMbNuLixubi4uLK+vr6+vr7Bxb6+2cGmsN7ExMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1sXW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "35ff58bf",
+   "{\"level\":2,\"x\":590,\"y\":520,\"vy\":0,\"onGround\":true,\"coins\":0}"
+  ],
+  [
+   420,
+   "srKysrKysrKysrKysrKysr24xtS4uMnJuLC4ubi4tLi+vr6+vr7Dw76+2bqmst3DxMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "4607c0b4",
+   "{\"level\":2,\"x\":740,\"y\":109,\"vy\":-1550,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   450,
+   "srKysrKysrKysrKysrKysru4zdS4uM3Gt7i4ubiwuLi+vr6+vr7Fwb7F2bqmtN7BxMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "30124292",
+   "{\"level\":2,\"x\":890,\"y\":-472,\"vy\":-800,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   480,
+   "srKysrKysrKysrKysrKysrm4zc24uc7Csbi4s7W4uLi+vr6+vr7Gv77F2bOmuNq/xMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "2800ecd9",
+   "{\"level\":2,\"x\":1040,\"y\":-679,\"vy\":-50,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   510,
+   "srKysrKysrKysrKysrKysri41M24u9CyuLiwubi4uLi+vr6+vr7Ivr7L2bOmvdi+xMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "7c453f25",
+   "{\"level\":2,\"x\":1190,\"y\":-510,\"vy\":700,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   540,
+   "srKysrKysrKysrKysrKyo7i41Ma4vdC2uLe4ubi4uLi+vr6+vr7Ivr7L2a2mwNK+xMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "7442f3f6",
+   "{\"level\":2,\"x\":1246,\"y\":34,\"vy\":1450,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   570,
+   "srKysrKysrKysrKysrKysri/1Ma4v8a7sLi4ubi4uLi+vr6+vr7Ivr7S2a2mxM6+xMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "96e565e0",
+   "{\"level\":2,\"x\":1246,\"y\":953,\"vy\":2200,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   600,
+   "srKysrKysrKysrKysrKysri/1L+4vc6yuLi4ubi4uLi+vr6+vr/Gvr7S0q2oxMm+xMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "96f231d3",
+   "{\"level\":2,\"x\":1246,\"y\":2141,\"vy\":2400,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   630,
+   "srKysrKysrKysrKysrKysrjG1L+4xMW4uLi4ubi4uLi+vr6+vsHFvr7Z0q2qxMS+xMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "84f5ea34",
+   "{\"level\":2,\"x\":1246,\"y\":3341,\"vy\":2400,\"onGround\":false,\"coins\":0}"
+  ],
+  [
+   639,
+   "srKysrKysrKysrKysrKysrjG1Lq4v8m4uLi4ubi4uLi+vr6+vsHEvr7Zza2qw8S+xMTExMTExMTCwcPExMTExMrKysrKt7DEysrKysrKysrR0by1ytHR0dHR0dHR0dHR1tbW1tbW1tbW1tbW1tbW1s7Ozs7Ozs7Ozs7Ozs7Ozs7j4+Pj4+Pj4+Pj4+Pj4+Pj",
+   "74fa4e32",
+   "{\"level\":2,\"x\":1246,\"y\":3701,\"vy\":2400,\"onGround\":false,\"coins\":0}"
+  ]
+ ],
+ "errors": [],
+ "warnings": [],
+ "watch": true,
+ "endedBy": "finished",
+ "checks": [
+  {
+   "frame": 500,
+   "to": 639,
+   "expect": "state.y <= 600",
+   "why": "the level 2 floor must stop the fall",
+   "added": "2026-12-08"
+  }
+ ],
+ "verified": {
+  "ok": true,
+  "at": "2026-12-08T12:10:39.665Z",
+  "compared": 22,
+  "firstDifference": null
+ }
+}

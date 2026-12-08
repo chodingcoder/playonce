@@ -1,0 +1,23 @@
+$ npx playonce replay 1
+Tape 001 "jumped on the spring and fell through the floor"
+  game: ./ · 1280×720 · 639 frames (10.7s) · recorded 2026-12-08 in chrome 158.0.8127.108
+  🚩 flag 1 at frame 578 (9.6s)
+  inputs: 12 (keys ArrowRight, Space · 1 mouse press · 6 mouse moves)
+
+Replay: same as the recording (22 of 22 checkpoints matched).   [replayed in 4.3s]
+
+Flag 1 at frame 578:
+  frame   458    7.6s  keys: ArrowRight  {"level":2,"x":930,"y":-564,"vy":-600,"onGround":false,"coins":0}
+  frame   503    8.4s  keys: ArrowRight  {"level":2,"x":1155,"y":-583,"vy":525,"onGround":false,"coins":0}
+  frame   533    8.9s  keys: ArrowRight  {"level":2,"x":1246,"y":-127,"vy":1275,"onGround":false,"coins":0}
+  frame   553    9.2s  keys: ArrowRight  {"level":2,"x":1246,"y":386,"vy":1775,"onGround":false,"coins":0}
+  frame   568    9.5s  keys: ArrowRight  {"level":2,"x":1246,"y":880,"vy":2150,"onGround":false,"coins":0}
+  frame   578    9.6s 🚩  keys: ArrowRight  {"level":2,"x":1246,"y":1261,"vy":2400,"onGround":false,"coins":0}
+  picture: .playonce/out/001/sheet-1.jpg
+  single frames: .playonce/out/001/frame-*.jpg
+
+Inputs near flag 1: 609: ArrowRight up
+
+Errors during the replay: none
+
+Checks: 1 — run them with: npx playonce test 001

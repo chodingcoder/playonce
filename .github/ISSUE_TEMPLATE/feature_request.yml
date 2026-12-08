@@ -1,0 +1,16 @@
+name: Idea or new check
+description: Something playonce should catch or do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this catch or solve?
+      description: A real example is worth a lot (what broke, what an agent missed).
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: What should the report say?
+      render: text

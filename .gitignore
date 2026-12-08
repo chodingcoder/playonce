@@ -1,0 +1,6 @@
+node_modules/
+*.log
+*.tgz
+.DS_Store
+# replay pictures (each .playonce/ folder also ignores its own out/)
+.playonce/out/

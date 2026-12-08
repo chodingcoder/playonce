@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>worker game (playonce fixture: cannot be replayed exactly)</title></head>
+<body style="margin:0;background:#222">
+<canvas id="c" width="640" height="360"></canvas>
+<script>
+// Path finding runs in a Web Worker that takes a few milliseconds per answer. Answers arrive "when they arrive",
+// which is a different frame in a fast replay than in real time: playonce must say so instead of pretending.
+const worker = new Worker('worker.js');
+const s = { frame: 0, asked: 0, answers: 0, lastAnswerFrame: 0, x: 0 };
+worker.onmessage = (e) => {
+  s.answers++;
+  s.lastAnswerFrame = s.frame;
+  s.x = e.data;
+};
+const ctx = document.getElementById('c').getContext('2d');
+function frame() {
+  s.frame++;
+  if (s.frame % 3 === 0) {
+    s.asked++;
+    worker.postMessage(s.frame);
+  }
+  ctx.fillStyle = '#222';
+  ctx.fillRect(0, 0, 640, 360);
+  ctx.fillStyle = '#e94';
+  ctx.fillRect((s.x * 7) % 600, 160, 40, 40);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.playonce?.watch(() => s);
+</script>
+</body>
+</html>

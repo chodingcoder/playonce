@@ -1,0 +1,54 @@
+{
+  "name": "playonce",
+  "version": "0.1.0",
+  "description": "Play your web game once to show a bug. Your AI coding agent replays it frame by frame, fixes it, and keeps the recording as a test.",
+  "keywords": [
+    "game-testing",
+    "replay",
+    "bug-report",
+    "ai-agent",
+    "mcp",
+    "claude-code",
+    "codex",
+    "cursor",
+    "threejs",
+    "phaser",
+    "canvas",
+    "html5-game",
+    "deterministic",
+    "playwright"
+  ],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/chodingcoder/playonce.git" },
+  "homepage": "https://github.com/chodingcoder/playonce#readme",
+  "bugs": "https://github.com/chodingcoder/playonce/issues",
+  "type": "module",
+  "bin": {
+    "playonce": "bin/playonce.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "typecheck": "tsc -p jsconfig.json",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}

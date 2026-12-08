@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>look around (playonce pointer lock fixture)</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// A first-person style camera: click to lock the pointer, move the mouse to turn.
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+const cam = { yaw: 0, pitch: 0, locked: false, moves: 0, shots: 0 };
+canvas.addEventListener('mousedown', () => {
+  if (document.pointerLockElement !== canvas) canvas.requestPointerLock();
+  else cam.shots++;
+});
+document.addEventListener('pointerlockchange', () => (cam.locked = document.pointerLockElement === canvas));
+document.addEventListener('mousemove', (e) => {
+  if (document.pointerLockElement !== canvas) return;
+  cam.moves++;
+  cam.yaw += e.movementX * 0.2;
+  cam.pitch = Math.max(-80, Math.min(80, cam.pitch - e.movementY * 0.2));
+});
+function frame() {
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#4af';
+  for (let i = -10; i <= 10; i++) {
+    const x = canvas.width / 2 + ((i * 60 - cam.yaw * 4) % (canvas.width + 120));
+    ctx.fillRect(x, canvas.height / 2 + cam.pitch * 3, 10, 60);
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.playonce?.watch(() => ({ yaw: Math.round(cam.yaw * 10) / 10, pitch: Math.round(cam.pitch * 10) / 10, locked: cam.locked, moves: cam.moves, shots: cam.shots }));
+</script>
+</body>
+</html>

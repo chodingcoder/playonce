@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Hopper — playonce example</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1b2a; font: 600 16px system-ui, sans-serif; color: #fff; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; top: 12px; left: 16px; display: flex; gap: 18px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+  #start { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(13,27,42,.55); cursor: pointer; }
+  #start div { padding: 18px 26px; border-radius: 14px; background: #ffd166; color: #222; font-size: 20px; box-shadow: 0 6px 0 #c79a2c; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="hud"><span id="level">Level 1</span><span id="coins">Coins 0</span><span id="clock">0.0s</span></div>
+<div id="start"><div>Click to start · ← → move · Space jump</div></div>
+<script src="game.js"></script>
+</body>
+</html>
