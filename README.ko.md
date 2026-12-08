@@ -7,7 +7,6 @@
 
 <p align="center">
   <a href="https://github.com/chodingcoder/playonce/actions/workflows/ci.yml"><img src="https://github.com/chodingcoder/playonce/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://www.npmjs.com/package/playonce"><img src="https://img.shields.io/npm/v/playonce?color=f0b429" alt="npm"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A522-339933" alt="node >= 22">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT">
   <img src="https://img.shields.io/badge/MCP-ready-7c3aed" alt="MCP ready">
