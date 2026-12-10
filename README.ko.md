@@ -33,9 +33,17 @@
 | **2. 에이전트가 재생** | 같은 판을 창 없이, 매번 똑같이 다시 돌립니다. 깃발 *직전* 프레임들, 각 프레임의 그림, 게임 숫자, 누르고 있던 키, 오류까지. | *"playonce로 1번 녹화 재생해서 버그 고쳐줘"* |
 | **3. 고친 게 남는다** | 그 녹화가 시험이 됩니다. 버그가 있는 동안은 실패하고, 고치면 통과합니다. 다른 시험과 함께, CI에서도 돕니다. | `npx playonce check 1 --frame 500-639 --expect "state.y <= 600"` |
 
-## 빠른 시작
+## 설치
 
 **필요한 것:** Node.js 22 이상, 그리고 Chrome·Edge·Brave·Chromium 중 하나. 미리 깔 것은 없습니다(`npx`가 받아 옵니다).
+
+전역 `playonce` 명령을 쓰려면:
+
+```bash
+npm install -g playonce
+```
+
+## 빠른 시작
 
 **1. 녹화.** 평소처럼 게임 개발 서버를 켜고:
 
@@ -110,6 +118,7 @@ Errors during the replay: none
 ```bash
 npx playonce replay 1 --at 550-570 --eval "Math.round(state.vy / 60)" --eval "state.y + 40"
 ```
+
 ```text
   frame   553    9.2s  keys: ArrowRight  {"level":2,"x":1246,"y":386,"vy":1775,"onGround":false,"coins":0}
       Math.round(state.vy / 60) = 30
@@ -166,17 +175,29 @@ AI 코딩 에이전트는 게임 코드를 잘 쓰지만 **직접 플레이하�
 
 | 명령 | 하는 일 |
 |---|---|
-| `playonce record [게임]` | 창을 열고 플레이를 녹화. **F8** = 버그 순간 표시, **F9** = 끝내고 한 줄 메모. `--serve "<명령>"`, `--size 960x540`, `--note "..."`, `--dark`, `--no-verify` |
+| `playonce record [게임]` | 창을 열고 플레이를 녹화. **F8** = 버그 순간 표시, **F9** = 끝내고 한 줄 메모. `--serve "<명령>"`, `--port <n>` (서버가 URL을 출력하지 않을 때), `--size 960x540` (기본값 `1280x720`), `--note "..."`, `--dark`, `--no-verify` |
 | `playonce list` | 이 프로젝트의 녹화 목록(메모·깃발·검사) |
-| `playonce replay <녹화>` | 창 없이 재생해서 깃발 주변 프레임(또는 `--at 812`, `--at 800-900`, `--at 13.5s`)을 그림과 함께 보고. `--eval "<식>"`, 눈으로 보려면 `--headed` |
+| `playonce replay <녹화>` | 창 없이 재생해서 깃발 주변 프레임(또는 `--at 812`, `--at 800-900`, `--at 13.5s`)을 그림과 함께 보고. `--eval "<식>"`, 눈으로 보려면 `--headed`. `--at`과 `--eval`은 여러 번 쓸 수 있음. |
 | `playonce check <녹화> --frame <n\|a-b> --expect "<식>"` | 녹화를 시험으로. 넣자마자 지금 통과하는지 알려줌. `--why`, `--remove <n>` |
 | `playonce test [녹화…]` | 검사가 있는 녹화를 모두 재생. 검사 실패나 잡히지 않은 오류가 있으면 실패(`--allow-errors`). `--json`. 실패 시 종료 코드 1 |
 | `playonce init` | 이 프로젝트의 에이전트에게 playonce 쓰는 법을 알려줌 |
 | `playonce mcp` | MCP 서버 실행(stdio) |
 
+공통 옵션:
+
+- `--browser <name>`: `chrome`, `msedge`, `chromium` 또는 브라우저 실행 파일 경로를 고릅니다.
+- `-h`, `--help`: 사용법을 보여줍니다.
+- `--version`: 버전을 출력합니다.
+
 `<녹화>`는 번호(`1`, `001`)나 이름 일부. 종료 코드: `0` 정상, `1` 시험 실패, `2` 실행 불가.
 
+## 설정
+
 `playonce.config.json`에 설정을 둘 수 있습니다: `{ "game": "http://localhost:5173", "serve": "npm run dev", "size": "1280x720" }`
+
+파일은 프로젝트 루트에 두며, 녹화에 쓸 기본값을 제공합니다. `port`와 `browser`도 넣을 수 있습니다.
+
+브라우저 자동 감지 대신 직접 고르려면 `PLAYONCE_BROWSER`에 브라우저 이름이나 실행 파일 경로를 넣으세요. `--browser`로 직접 고르거나 녹화 설정에 `browser`를 넣으면 그쪽이 우선합니다.
 
 ## 선택 사항 한 줄: 게임 숫자
 
@@ -229,7 +250,7 @@ MCP 도구: `list_tapes`, `replay_tape`(보고서+장면 모음 그림), `view_f
 
 예제와 실제 취미 게임 네 개(Three.js 3D 액션, 3D 캔버스 장난감, 2D 캔버스 액션, DOM 게임)로 시험했습니다. 모두 녹화한 그대로 재생됐고, 창에서 녹화한 뒤 창 없이 재생한 것도 똑같았습니다. 재생은 보통 실제 시간보다 2~3배 빠릅니다.
 
-시험은 28개(단위 23, 끝에서 끝까지 5)이고 리눅스(Node 22·24)와 윈도(Node 24)에서 돕니다. CI의 마지막 단계는 일부러 실패해야 통과합니다. 예제 녹화는 `game.js`에 버그가 남아 있는 동안 반드시 실패해야 하니까요. 맥 시험은 Actions 탭의 **CI (macOS)** → *Run workflow* 로 따로 돌립니다.
+시험은 28개(단위 23, 끝에서 끝까지 5)이고 리눅스(Node 22·24)와 윈도(Node 24)에서 돕니다. CI의 마지막 단계는 실패를 예상합니다. 예제 녹화는 `game.js`에 버그가 남아 있는 동안 반드시 실패해야 하니까요. 맥 시험은 Actions 탭의 **CI (macOS)** → *Run workflow* 로 따로 돌립니다.
 
 ## 한계
 
@@ -263,6 +284,15 @@ MCP 도구: `list_tapes`, `replay_tape`(보고서+장면 모음 그림), `view_f
 
 **게임이 많이 바뀌면요?** 옛 녹화는 화면·페이지 글자·지켜보는 숫자로 비교합니다. 레벨을 크게 고쳤다면 그 장면을 다시 찍으세요. 녹화는 금방 찍힙니다.
 
+## 개발
+
+저장소 루트에서:
+
+```bash
+npm install
+npm test
+```
+
 ## 라이선스
 
-MIT
+[MIT](LICENSE)

@@ -34,9 +34,17 @@ A bug in a game is a moment in time. Text cannot carry that moment: *"sometimes,
 | **2. The agent replays** | The same run, headless, identical every time: the frames *before* your flag, a picture of each, the game's numbers, the keys you were holding, any errors. | *"replay tape 1 with playonce and fix the bug"* |
 | **3. The fix stays fixed** | The tape becomes a test that fails while the bug is there and passes after the fix, then runs with your other tests and in CI. | `npx playonce check 1 --frame 500-639 --expect "state.y <= 600"` |
 
-## Quick start
+## Install
 
 **Requirements:** Node.js 22+ and Chrome, Edge, Brave or Chromium. Nothing to install first; `npx` fetches it.
+
+For a global `playonce` command:
+
+```bash
+npm install -g playonce
+```
+
+## Quick start
 
 **1. Record.** Start your game's dev server as usual, then:
 
@@ -111,6 +119,7 @@ From here the agent digs deeper on its own: *how far does the player fall in one
 ```bash
 npx playonce replay 1 --at 550-570 --eval "Math.round(state.vy / 60)" --eval "state.y + 40"
 ```
+
 ```text
   frame   553    9.2s  keys: ArrowRight  {"level":2,"x":1246,"y":386,"vy":1775,"onGround":false,"coins":0}
       Math.round(state.vy / 60) = 30
@@ -167,17 +176,29 @@ The agent reads the code, guesses, changes something and says *"Fixed!"*. You pl
 
 | Command | What it does |
 |---|---|
-| `playonce record [game]` | Opens the game in a window and records you. **F8** = flag the bug moment, **F9** = finish and write one line. `--serve "<cmd>"`, `--size 960x540`, `--note "..."`, `--dark`, `--no-verify` |
+| `playonce record [game]` | Opens the game in a window and records you. **F8** = flag the bug moment, **F9** = finish and write one line. `--serve "<cmd>"`, `--port <n>` (when the server does not print its URL), `--size 960x540` (default `1280x720`), `--note "..."`, `--dark`, `--no-verify` |
 | `playonce list` | Tapes of this project, with their notes, flags and checks |
-| `playonce replay <tape>` | Replays headless. Reports the frames around each flag (or `--at 812`, `--at 800-900`, `--at 13.5s`), with pictures. `--eval "<js>"` shows any expression at those frames. `--headed` to watch |
+| `playonce replay <tape>` | Replays headless. Reports the frames around each flag (or `--at 812`, `--at 800-900`, `--at 13.5s`), with pictures. `--eval "<js>"` shows any expression at those frames. `--headed` to watch. `--at` and `--eval` are repeatable. |
 | `playonce check <tape> --frame <n\|a-b> --expect "<js>"` | Turns a tape into a test. Tried right away, so you see whether it passes now. `--why`, `--remove <n>` |
 | `playonce test [tape…]` | Replays every tape that has checks. Fails on a failed check or an uncaught error (`--allow-errors`). `--json`. Exit code 1 on failure |
 | `playonce init` | Teaches this project's agents to use playonce |
 | `playonce mcp` | Runs the MCP server (stdio) |
 
+Shared options:
+
+- `--browser <name>`: choose `chrome`, `msedge`, `chromium`, or a browser executable path.
+- `-h`, `--help`: show usage.
+- `--version`: print the version.
+
 `<tape>` is a number (`1`, `001`) or part of its name. Exit codes: `0` ok, `1` a test failed, `2` could not run.
 
+## Configuration
+
 Settings can live in `playonce.config.json`: `{ "game": "http://localhost:5173", "serve": "npm run dev", "size": "1280x720" }`.
+
+The file lives at the project root and supplies recording defaults. It also accepts `port` and `browser`.
+
+Set `PLAYONCE_BROWSER` to a browser name or executable path to override automatic detection. An explicit `--browser` choice, or `browser` in the recording config, takes precedence.
 
 ## One optional line: the game's numbers
 
@@ -237,7 +258,7 @@ A game runs differently every time because of time, randomness and loading. play
 
 It was tested on the example and on four real hobby games: a Three.js 3D action game, a 3D canvas toy, a 2D canvas action game and a DOM game. Each was recorded and replayed identically, and recording in a window then replaying headless matched exactly. A replay usually runs 2–3× faster than real time.
 
-The test suite is 28 tests (23 unit, 5 end-to-end) on Linux (Node 22 and 24) and Windows (Node 24). The last CI step fails on purpose: the example tape must still fail while the bug is in `game.js`. A macOS run is available from the Actions tab (**CI (macOS)** → *Run workflow*).
+The test suite is 28 tests (23 unit, 5 end-to-end) on Linux (Node 22 and 24) and Windows (Node 24). The last CI step expects a failure: the example tape must still fail while the bug is in `game.js`. A macOS run is available from the Actions tab (**CI (macOS)** → *Run workflow*).
 
 ## Limits
 
@@ -292,10 +313,19 @@ Pictures from replays go to `.playonce/out/`, which `playonce` git-ignores for y
 
 **What happens when my game changes a lot?** Old tapes are compared by screen, page text and your watched numbers. If a level is reworked, record that scene again; a tape is cheap to make.
 
+## Development
+
+From the repository root:
+
+```bash
+npm install
+npm test
+```
+
 ## Contributing
 
 Bug reports with a tape attached are the best kind. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT
+[MIT](LICENSE)
